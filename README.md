@@ -1,4 +1,4 @@
-# The Mountains Decide — Typhoons and Taiwan
+# Typhoons at Taiwan's Door
 
 Interactive slideshow (then free explore) narrative visualization for CS416.
 Guided scenes walk from the whole 1980–2024 storm corridor down to two

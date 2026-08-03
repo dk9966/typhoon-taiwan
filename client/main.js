@@ -1,5 +1,5 @@
 /**
- * The Mountains Decide - interactive slideshow, then free explore.
+ * Typhoons at Taiwan's Door - interactive slideshow, then free explore.
  *
  * Parameters live in `state`; triggers mutate `state` and call render().
  * The map is rebuilt only when the scene, the fit or a base layer changes;
