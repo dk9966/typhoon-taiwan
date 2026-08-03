@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Mountains Decide — Typhoons and Taiwan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="story">
+      <header class="story__header">
+        <p class="story__eyebrow">CS416 Narrative Visualization · Western North Pacific, 1980–2024</p>
+        <h1 class="story__title">The Mountains Decide</h1>
+        <p class="story__deck">
+          Every summer the forecast leads with a number: Category 3, Category 5. Around Taiwan that
+          number is a poor guide to what the island actually gets. What matters is where the track
+          goes, how long the wind field sits on the coast, and how slowly the storm crosses
+          3,000&nbsp;metres of mountain (exposure hours).
+        </p>
+      </header>
+
+      <section class="story__beat" aria-live="polite">
+        <p id="scene-label" class="story__scene-label">Scene 1 of 4</p>
+        <h2 id="scene-title" class="story__scene-title"></h2>
+        <p id="scene-copy" class="story__scene-copy"></p>
+      </section>
+
+      <div id="story-stage" class="story__stage">
+        <div class="story__viz-wrap">
+          <div id="viz" class="story__viz" role="img" aria-label="Map of typhoon tracks around Taiwan"></div>
+
+          <div id="readout" class="readout" hidden>
+            <div class="readout__identity">
+              <span id="readout-name" class="readout__name"></span>
+              <span id="readout-cat" class="readout__cat"></span>
+            </div>
+            <div class="readout__metrics">
+              <div class="readout__metric">
+                <span class="readout__key">Time</span><span id="readout-time" class="readout__value"></span>
+              </div>
+              <div class="readout__metric">
+                <span class="readout__key">Wind</span><span id="readout-wind" class="readout__value"></span>
+              </div>
+              <div class="readout__metric">
+                <span class="readout__key">Pressure</span><span id="readout-pres" class="readout__value"></span>
+              </div>
+              <div class="readout__metric">
+                <span class="readout__key">Moving</span><span id="readout-move" class="readout__value"></span>
+              </div>
+            </div>
+            <p id="readout-source" class="readout__source"></p>
+          </div>
+
+          <div id="legend" class="legend" role="group" aria-label="Peak storm severity scale"></div>
+        </div>
+
+        <aside class="story__panel">
+          <div id="panel-content" class="panel"></div>
+        </aside>
+      </div>
+
+      <div id="playback" class="playback" hidden>
+        <button id="btn-play" class="playback__btn" type="button" aria-label="Play storm animation">
+          <span id="btn-play-icon" aria-hidden="true">▶</span>
+          <span id="btn-play-text">Play</span>
+        </button>
+        <div class="playback__track">
+          <input
+            id="frame-scrub"
+            class="playback__scrub"
+            type="range"
+            min="0"
+            max="1"
+            value="0"
+            step="1"
+            aria-label="Position along the storm track"
+          />
+          <div id="frame-ticks" class="playback__ticks" aria-hidden="true"></div>
+        </div>
+        <span id="frame-label" class="playback__label"></span>
+      </div>
+
+      <div id="explore-bar" class="explore-bar" hidden>
+        <div class="explore-bar__group">
+          <span class="explore-bar__legend">Storm</span>
+          <div id="storm-chips" class="explore-bar__chips"></div>
+        </div>
+        <div class="explore-bar__group">
+          <span class="explore-bar__legend">Layers</span>
+          <div class="explore-bar__chips">
+            <button class="explore-bar__btn is-active" type="button" data-layer="windField">Wind field</button>
+            <button class="explore-bar__btn is-active" type="button" data-layer="swath">Gale swath</button>
+            <button class="explore-bar__btn" type="button" data-layer="allTracks">All tracks</button>
+            <button class="explore-bar__btn is-active" type="button" data-layer="terrain">Terrain</button>
+          </div>
+        </div>
+        <button id="btn-reset" class="explore-bar__btn explore-bar__btn--reset" type="button">Reset</button>
+      </div>
+
+      <p id="interaction-hint" class="story__hint"></p>
+
+      <nav class="story__nav" aria-label="Scene navigation">
+        <button id="btn-back" class="story__nav-btn" type="button" disabled>Back</button>
+        <ol id="scene-dots" class="story__dots"></ol>
+        <button id="btn-next" class="story__nav-btn story__nav-btn--primary" type="button">Next</button>
+      </nav>
+
+      <footer class="story__footer">
+        <span>
+          Tracks: NOAA IBTrACS v04r01, western North Pacific. Terrain: SRTM 90&nbsp;m via Open Topo
+          Data. Coastlines: Natural Earth 1:10m. Exposure hours, landfall times and translation
+          speeds are computed from the track data, not quoted.
+        </span>
+      </footer>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+
+    <script src="vendor/d3.v7.min.js"></script>
+    <script src="vendor/d3-annotation.min.js"></script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

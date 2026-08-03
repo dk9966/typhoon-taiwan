@@ -1,0 +1,5 @@
+data-prep/raw/
+data-prep/.venv/
+data-prep/__pycache__/
+data-prep/prepare.log
+.DS_Store
